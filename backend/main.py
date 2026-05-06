@@ -263,6 +263,7 @@ Rules:
 #  API ENDPOINTS
 # ═════════════════════════════════════════════════════════════════════
 @app.get("/health")
+@app.get("/api/health")
 async def health():
     return {
         "status": "healthy",
@@ -272,6 +273,7 @@ async def health():
 
 
 @app.post("/fact-check")
+@app.post("/api/fact-check")
 async def fact_check(file: UploadFile = File(...)):
     """Main endpoint: upload PDF -> extract claims -> verify each -> return results."""
     if not file.filename.lower().endswith(".pdf"):
